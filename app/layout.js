@@ -1,4 +1,4 @@
-export const metadata = { title: 'V+V CM', description: 'Belfast Construction Management' }
+export const metadata = { title: 'V+V Construcciones', description: 'V+V Construction Management' }
 export default function Layout({ children }) {
   return (
     <html lang="es">

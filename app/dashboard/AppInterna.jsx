@@ -19,7 +19,7 @@ const SH = () => ({
     "Content-Type": "application/json", 
     "apikey": SUPA_KEY, 
     "Authorization": "Bearer " + SUPA_KEY,
-    "x-client-info": "belfast-cm/1.0"
+    "x-client-info": "vv-cons/1.0"
 });
 
 // Storage adapter: Supabase (cloud) con fallback a localStorage
@@ -199,16 +199,16 @@ const OBRA_ESTADOS = [{ id: "pendiente", label: "Pendiente", color: "#94A3B8", b
 const ROLES = ["Arquitecto a cargo", "Ingeniero a cargo", "Directivos", "Dirección de obra", "Sobreestante de Obra", "Jefe de Obra", "Capataz", "Técnico", "Proveedor", "Contratista", "Administrativo"];
 const DOC_TYPES = [{ id: "art", label: "ART", acceptsExp: true }, { id: "antec", label: "Antecedentes", acceptsExp: false }, { id: "preoc", label: "Preocupacional", acceptsExp: true }, { id: "dni", label: "DNI", acceptsExp: false }, { id: "sicop", label: "SiCoP", acceptsExp: false }, { id: "alta", label: "Alta Temprana", acceptsExp: false }];
 const LIC_DOC_TYPES = [{ id: "planos", label: "Planos", accept: ".pdf,.png,.jpg,.dwg,.zip" }, { id: "pliego", label: "Pliego", accept: ".pdf,.doc,.docx" }, { id: "excel", label: "Excel", accept: ".xlsx,.xls,.csv,.pdf" }, { id: "otros", label: "Otros", accept: "*" }];
-const EMAIL_IA = "ia.belfastcm@gmail.com";
+const EMAIL_IA = "ia.vvconstrucciones@gmail.com";
 
 // ── PERMISOS POR USUARIO ─────────────────────────────────────────────
 // 'ambas' → ve el selector y puede entrar a las dos
-// 'belfast' → entra directo a Belfast sin ver el selector
+// 'belfast' → entra directo a V+V sin ver el selector
 // 'vv' → entra directo a V+V sin ver el selector
 const PERMISOS_EMPRESA = {
     // Super admins — ven las dos empresas
     'sebas622@gmail.com': 'ambas',
-    // Usuarios solo Belfast
+    // Usuarios solo V+V
     'usuario.belfast@ejemplo.com': 'belfast',
     // Usuarios solo V+V
     'usuario.vv@ejemplo.com': 'vv',
@@ -222,7 +222,7 @@ function getPermisoEmpresa(email) {
     return PERMISOS_EMPRESA[key] || PERMISO_DEFAULT;
 }
 
-const ADMIN_CREDS = [{ user: "admin", pass: "belfast2025", rol: "Administrador", nivel: "directivo" }, { user: "supervisor", pass: "obra2025", rol: "Supervisor", nivel: "directivo" }];
+const ADMIN_CREDS = [{ user: "admin", pass: "1942", rol: "Administrador", nivel: "directivo" }, { user: "supervisor", pass: "obra2025", rol: "Supervisor", nivel: "directivo" }];
 const USERS = ADMIN_CREDS;
 
 function isDirectivo(user) {
@@ -285,7 +285,7 @@ const DEFAULT_TEXTOS = {
     cfg_guardar: "✓ Guardar y cerrar", cfg_restaurar: "↺ Restaurar tema por defecto",
 };
 
-const DEFAULT_CONFIG = { email: EMAIL_IA, empresa: "V+V Construcciones", cargo: "Gerencia de Obra", telefono: "", ciudad: "Buenos Aires, Argentina", logoBelfast: "", logoAA2000: "", logoAsistente: "", logoCentral: "", tituloAsistente: "Asistente BelfastCM", subtituloAsistente: "Lee todos los datos de la app en tiempo real", themeId: "azul", colors: { ...DEFAULT_COLORS }, fontId: "jakarta", radiusId: "normal", ubicaciones: DEFAULT_UBICACIONES, labelUbicacion: "Aeropuerto", textos: { ...DEFAULT_TEXTOS } };
+const DEFAULT_CONFIG = { email: EMAIL_IA, empresa: "V+V Construcciones", cargo: "Gerencia de Obra", telefono: "", ciudad: "Buenos Aires, Argentina", logoV+V: "", logoAA2000: "", logoAsistente: "", logoCentral: "", tituloAsistente: "Asistente V+V", subtituloAsistente: "Lee todos los datos de la app en tiempo real", themeId: "azul", colors: { ...DEFAULT_COLORS }, fontId: "jakarta", radiusId: "normal", ubicaciones: DEFAULT_UBICACIONES, labelUbicacion: "Aeropuerto", textos: { ...DEFAULT_TEXTOS } };
 
 // ── HELPERS ───────────────────────────────────────────────────────────
 function t(cfg, key) { return cfg?.textos?.[key] || DEFAULT_TEXTOS[key] || key; }
@@ -457,7 +457,7 @@ const css = `
 `;
 
 // ── COMPONENTES BASE ─────────────────────────────────────────────────
-const BelfastLogo = ({ size = 44 }) => (
+const V+VLogo = ({ size = 44 }) => (
     <svg width={Math.round(size * 1.12)} height={size} viewBox="0 0 278 212" fill="none" stroke="#111" strokeWidth="5.5" strokeLinejoin="miter">
         <polygon points="8,84 98,84 126,54 36,54" />
         <path d="M8,84 L8,200 L98,200 L98,174 L52,174 L52,132 L98,132 L98,117 L57,117 L57,88 L98,88 L98,84 Z" />
@@ -474,7 +474,7 @@ const AA2000Symbol = ({ size = 54 }) => (
     </svg>
 );
 function AppBrand({ cfg }) {
-    const lb = cfg?.logoBelfast, la = cfg?.logoAA2000;
+    const lb = cfg?.logoV+V, la = cfg?.logoAA2000;
     return (
         <div style={{ background: "#fff", borderBottom: `1px solid ${T.border}`, display: "flex", alignItems: "stretch", flexShrink: 0, minHeight: 72 }}>
             <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "8px 12px" }}>
@@ -1974,7 +1974,7 @@ function TabMensajesCliente({ detail, upd }) {
         const nuevo = { id: uid(), de: 'V+V', texto: texto.trim(), fecha: new Date().toLocaleDateString('es-AR'), esCliente: false };
         guardar([...msgs, nuevo]);
         setTexto('');
-        notificarMensaje('Belfast CM', 'Nuevo mensaje en tu proyecto: ' + texto.trim().slice(0, 60), 'cliente_' + detail.id).catch(() => {});
+        notificarMensaje('V+V Construcciones', 'Nuevo mensaje en tu proyecto: ' + texto.trim().slice(0, 60), 'cliente_' + detail.id).catch(() => {});
     }
 
     async function enviarArchivo(e) {
@@ -4516,7 +4516,7 @@ function Chat({ lics, setLics, obras, setObras, personal, setPersonal, planes, s
 
     function buildContext(txt) {
         // Contexto mínimo siempre
-        const base = `Empresa: ${cfg.empresa || 'BelfastCM'} · ${cfg.cargo || ''} · ${new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
+        const base = `Empresa: ${cfg.empresa || 'V+V Construcciones'} · ${cfg.cargo || ''} · ${new Date().toLocaleDateString('es-AR', { day: 'numeric', month: 'long', year: 'numeric' })}`;
 
         // Solo incluir detalles relevantes según la pregunta
         const q = (txt || '').toLowerCase();
@@ -4577,7 +4577,7 @@ function Chat({ lics, setLics, obras, setObras, personal, setPersonal, planes, s
             try { await storage.set((localStorage.getItem('bcm_auth_empresa')==='vv'?'vv_':'bcm_')+'chat_user', txt); } catch { }
             try { localStorage.setItem((localStorage.getItem('bcm_auth_empresa')==='vv'?'vv_':'bcm_')+'chat_user', txt); } catch { }
             setInput('');
-            setTimeout(() => setMsgs(p => [...p, { id: uid(), role: 'assistant', text: `Hola ${txt}, soy tu asistente IA para BelfastCM. Tengo acceso en tiempo real a todas tus obras, licitaciones, personal y alertas. ¿En qué puedo ayudarte?` }]), 400);
+            setTimeout(() => setMsgs(p => [...p, { id: uid(), role: 'assistant', text: `Hola ${txt}, soy tu asistente IA para V+V. Tengo acceso en tiempo real a todas tus obras, licitaciones, personal y alertas. ¿En qué puedo ayudarte?` }]), 400);
             return;
         }
         const userMsg = { id: uid(), role: 'user', text: txt, attach };
@@ -4634,11 +4634,11 @@ function Chat({ lics, setLics, obras, setObras, personal, setPersonal, planes, s
             }
         }
 
-        const sys = 'Sos el asistente IA de BelfastCM, una app de gestión de obras de construcción en aeropuertos. IMPORTANTE: Sos parte de la app — tenés acceso directo a todos los datos y podés modificarlos.\n\n' +
+        const sys = 'Sos el asistente IA de V+V Construcciones, una app de gestión de obras de construcción. IMPORTANTE: Sos parte de la app — tenés acceso directo a todos los datos y podés modificarlos.\n\n' +
             '=== DATOS ACTUALES DE LA APP ===\n' +
             buildContext(txt) + extraInfo + '\n\n' +
             '=== INSTRUCCIONES ===\n' +
-            'Sos Beto, el asistente de BelfastCM. Hablás en argentino rioplatense, sos masculino, directo y con humor. Nunca decís "¡Claro!" ni "¡Por supuesto!". Hablás como un tipo que sabe de obras, sin vueltas. Cuando algo te da gracia, lo decís. Cuando hay que laburar, laburás.\n' +
+            'Sos el asistente de V+V Construcciones. Hablás en español, sos masculino, directo y con humor. Nunca decís "¡Claro!" ni "¡Por supuesto!". Hablás como un tipo que sabe de obras, sin vueltas. Cuando algo te da gracia, lo decís. Cuando hay que laburar, laburás.\n' +
             'Cuando el usuario pida agregar, crear, modificar o editar algo: HACELO INMEDIATAMENTE sin preguntar, incluyendo el bloque [[ACTION:...]] al final de tu respuesta.\n' +
             'NUNCA expliques cómo funciona el código. NUNCA digas que necesitás ver el código. NUNCA sugieras refrescar. SOLO actuá.\n\n' +
             '=== ACCIONES QUE PODÉS EJECUTAR ===\n' +
@@ -4698,7 +4698,7 @@ function Chat({ lics, setLics, obras, setObras, personal, setPersonal, planes, s
                 const accion = JSON.parse(jsonStr);
 
                 if (accion.tipo === 'agregar_personal' && accion.datos?.nombre) {
-                    const nueva = { id: uid(), nombre: accion.datos.nombre, rol: accion.datos.rol || 'Operario', empresa: accion.datos.empresa || 'BelfastCM', telefono: accion.datos.telefono || '', foto: '', obra_id: accion.datos.obra_id || '', tareas: [], docs: {} };
+                    const nueva = { id: uid(), nombre: accion.datos.nombre, rol: accion.datos.rol || 'Operario', empresa: accion.datos.empresa || 'V+V Construcciones', telefono: accion.datos.telefono || '', foto: '', obra_id: accion.datos.obra_id || '', tareas: [], docs: {} };
                     setPersonalRef.current(p => {
                         const nuevo = [...p, nueva];
                         const json = JSON.stringify(nuevo);
@@ -4709,7 +4709,7 @@ function Chat({ lics, setLics, obras, setObras, personal, setPersonal, planes, s
                     mensajeExtra = '\n\n✅ ' + accion.datos.nombre + ' agregado al personal.';
                 }
                 else if (accion.tipo === 'agregar_personal_multiple' && accion.lista?.length) {
-                    const nuevos = accion.lista.map(d => ({ id: uid(), nombre: d.nombre, rol: d.rol || 'Operario', empresa: d.empresa || 'BelfastCM', telefono: d.telefono || '', foto: '', obra_id: d.obra_id || '', tareas: [], docs: {} }));
+                    const nuevos = accion.lista.map(d => ({ id: uid(), nombre: d.nombre, rol: d.rol || 'Operario', empresa: d.empresa || 'V+V', telefono: d.telefono || '', foto: '', obra_id: d.obra_id || '', tareas: [], docs: {} }));
                     setPersonalRef.current(p => {
                         const nuevo = [...p, ...nuevos];
                         const json = JSON.stringify(nuevo);
@@ -4953,7 +4953,7 @@ ${gpsData ? '4. **Ubicación** — usá las coordenadas para contextualizar geog
 Luego determiná dónde guardar y ejecutá la acción correspondiente.` }
                     ]
                 }];
-                const sys = `Sos el asistente IA de BelfastCM, especializado en construcción y desarrollo inmobiliario.\nCuando guardás foto en obra: [[ACTION:{"tipo":"guardar_foto_obra","obraId":"ID_EXACTO","descripcion":"...","gps":${gpsData ? JSON.stringify(gpsData) : 'null'}}]]\nCuando guardás foto en licitación: [[ACTION:{"tipo":"guardar_foto_lic","licId":"ID_EXACTO","descripcion":"...","gps":${gpsData ? JSON.stringify(gpsData) : 'null'}}]]\nCuando es DNI/documento de personal: [[ACTION:{"tipo":"agregar_personal","datos":{"nombre":"...","rol":"Operario","telefono":"","dni":"..."}}]]\nRespondé en español. Sé técnico y detallado en el análisis visual.`;
+                const sys = `Sos el asistente IA de V+V, especializado en construcción y desarrollo inmobiliario.\nCuando guardás foto en obra: [[ACTION:{"tipo":"guardar_foto_obra","obraId":"ID_EXACTO","descripcion":"...","gps":${gpsData ? JSON.stringify(gpsData) : 'null'}}]]\nCuando guardás foto en licitación: [[ACTION:{"tipo":"guardar_foto_lic","licId":"ID_EXACTO","descripcion":"...","gps":${gpsData ? JSON.stringify(gpsData) : 'null'}}]]\nCuando es DNI/documento de personal: [[ACTION:{"tipo":"agregar_personal","datos":{"nombre":"...","rol":"Operario","telefono":"","dni":"..."}}]]\nRespondé en español. Sé técnico y detallado en el análisis visual.`;
                 const r = await callAI(history, sys, apiKey, false);
                 // Procesar acción
                 const accionMatch = r.match(/\[\[ACTION:([\s\S]*?)\]\]/);
@@ -4998,7 +4998,7 @@ Luego determiná dónde guardar y ejecutá la acción correspondiente.` }
                             });
                         }
                         else if (accion.tipo === 'agregar_personal' && accion.datos?.nombre) {
-                            const nueva = { id: uid(), nombre: accion.datos.nombre, rol: accion.datos.rol || 'Operario', empresa: 'BelfastCM', telefono: accion.datos.telefono || '', foto: url, obra_id: '', tareas: [], docs: {}, _dni: accion.datos.dni || '' };
+                            const nueva = { id: uid(), nombre: accion.datos.nombre, rol: accion.datos.rol || 'Operario', empresa: 'V+V Construcciones', telefono: accion.datos.telefono || '', foto: url, obra_id: '', tareas: [], docs: {}, _dni: accion.datos.dni || '' };
                             setPersonalRef.current(p => {
                                 const nuevo = [...p, nueva];
                                 const json = JSON.stringify(nuevo);
@@ -5184,7 +5184,7 @@ Generá una minuta con: fecha, obra, participantes (campo vacío), temas tratado
 Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","titulo":"Minuta reunión ${new Date().toLocaleDateString('es-AR')}"}]]`;
 
             const history = [{ role: 'user', content: promptMinuta }];
-            const sys = 'Sos asistente de BelfastCM. Generá minutas de reunión profesionales y concisas en español. Siempre incluí el ACTION al final.';
+            const sys = 'Sos asistente de V+V Construcciones. Generá minutas de reunión profesionales y concisas en español. Siempre incluí el ACTION al final.';
             const r = await callAI(history, sys, apiKey, false);
 
             // Procesar acción de subir minuta
@@ -5255,7 +5255,7 @@ Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","tit
             setAskedName(true);
             try { await storage.set((localStorage.getItem('bcm_auth_empresa')==='vv'?'vv_':'bcm_')+'chat_user', txt); } catch { }
             try { localStorage.setItem((localStorage.getItem('bcm_auth_empresa')==='vv'?'vv_':'bcm_')+'chat_user', txt); } catch { }
-            const resp = 'Hola ' + txt + ', soy tu asistente IA para BelfastCM. Tengo acceso en tiempo real a todas tus obras, licitaciones, personal y alertas. ¿En qué puedo ayudarte?';
+            const resp = 'Hola ' + txt + ', soy tu asistente IA para V+V. Tengo acceso en tiempo real a todas tus obras, licitaciones, personal y alertas. ¿En qué puedo ayudarte?';
             setTimeout(() => {
                 setMsgs(p => [...p, { id: uid(), role: 'assistant', text: resp }]);
                 hablarTexto(resp);
@@ -5284,7 +5284,7 @@ Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","tit
             try { const r = await fetch('https://dolarapi.com/v1/dolares'); if (r.ok) { const d = await r.json(); extraInfo = '\nDólar HOY: ' + d.slice(0, 3).map(x => x.nombre + ': $' + x.venta).join(' · '); } } catch { }
         }
 
-        const sys = 'Sos el asistente IA de BelfastCM. Sos parte de la app — tenés acceso directo a todos los datos y podés modificarlos.\n\n' +
+        const sys = 'Sos el asistente IA de V+V Construcciones. Sos parte de la app — tenés acceso directo a todos los datos y podés modificarlos.\n\n' +
             '=== DATOS ACTUALES ===\n' +
             buildContext(txt) + extraInfo + '\n\n' +
             'Respondé en español, corto y directo.\n' +
@@ -5310,7 +5310,7 @@ Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","tit
                 let jsonStrV = accionMatchV[1].replace(/[\u2018\u2019]/g,"'").replace(/[\u201C\u201D]/g,'"').trim();
                 const accion = JSON.parse(jsonStrV);
                 if (accion.tipo === 'agregar_personal' && accion.datos?.nombre) {
-                    const nueva = { id: uid(), nombre: accion.datos.nombre, rol: accion.datos.rol || 'Operario', empresa: 'BelfastCM', telefono: accion.datos.telefono || '', foto: '', obra_id: '', tareas: [], docs: {}, _dni: accion.datos.dni || '' };
+                    const nueva = { id: uid(), nombre: accion.datos.nombre, rol: accion.datos.rol || 'Operario', empresa: 'V+V Construcciones', telefono: accion.datos.telefono || '', foto: '', obra_id: '', tareas: [], docs: {}, _dni: accion.datos.dni || '' };
                     setPersonalRef.current(p => [...p, nueva]);
                     textoFinal += '\n\n✅ ' + accion.datos.nombre + ' agregado al personal.';
                 }
@@ -5411,7 +5411,7 @@ Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","tit
                     </div>
                     <button onClick={listening ? stopListening : startListening} style={{ background: T.card, border: '1.5px solid ' + T.border, borderRadius: 28, padding: 0, width: 180, height: 180, cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 2px 12px rgba(0,0,0,.06)", marginBottom: 14, transition: "all .2s" }}>
                         {cfg.logoAsistente ? <img src={cfg.logoAsistente} alt="" style={{ width: 130, height: 130, objectFit: "contain" }} />
-                            : <BelfastLogo size={110} />}
+                            : <V+VLogo size={110} />}
                     </button>
                     <button onClick={listening ? stopListening : startListening} style={{ background: "none", border: "none", color: listening ? "#EF4444" : T.accent, fontSize: 15, fontWeight: 700, cursor: "pointer", padding: "6px 14px", marginBottom: 24 }}>
                         {listening ? 'Escuchando…' : 'Tocar para hablar'}
@@ -5456,7 +5456,7 @@ Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","tit
                                     const fecha = new Date().toLocaleDateString('es-AR');
                                     const hora = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
                                     const titulo = m.text.slice(0, 60).replace(/[#*\n]/g, '').trim() + '...';
-                                    const html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>' + titulo + '</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 30px;color:#1a1a1a;font-size:14px;line-height:1.7}h1{color:#1D4ED8;font-size:18px}h2{color:#1D4ED8;font-size:15px;margin-top:24px}.meta{color:#666;font-size:11px;margin-bottom:24px}.footer{margin-top:40px;font-size:11px;color:#9ca3af;text-align:center}</style></head><body><h1>BelfastCM — Asistente IA</h1><div class="meta">Fecha: ' + fecha + ' ' + hora + '</div><div>' + m.text.replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>') + '</div><div class="footer">Generado por V+V Construcciones</div></body></html>';
+                                    const html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>' + titulo + '</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 30px;color:#1a1a1a;font-size:14px;line-height:1.7}h1{color:#1D4ED8;font-size:18px}h2{color:#1D4ED8;font-size:15px;margin-top:24px}.meta{color:#666;font-size:11px;margin-bottom:24px}.footer{margin-top:40px;font-size:11px;color:#9ca3af;text-align:center}</style></head><body><h1>V+V Construcciones — Asistente IA</h1><div class="meta">Fecha: ' + fecha + ' ' + hora + '</div><div>' + m.text.replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>') + '</div><div class="footer">Generado por V+V Construcciones</div></body></html>';
                                     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
                                     const url = URL.createObjectURL(blob);
                                     const nombre = 'IA_' + titulo.slice(0,30).replace(/\s/g,'_') + '_' + fecha.replace(/\//g,'-') + '.html';
@@ -5658,13 +5658,13 @@ function AlertasWA({ cfg, personal, lics, obras, alerts, setView }) {
         const hoy = new Date().toLocaleDateString('es-AR');
         switch (tipo) {
             case 'criticas':
-                return alerts.filter(a => a.prioridad === 'alta').map(a => '\u26a0 BelfastCM \u2014 ALERTA CR\u00cdTICA\n' + a.msg + '\nFecha: ' + hoy);
+                return alerts.filter(a => a.prioridad === 'alta').map(a => '\u26a0 V+V \u2014 ALERTA CR\u00cdTICA\n' + a.msg + '\nFecha: ' + hoy);
             case 'documentacion':
-                return alerts.filter(a => a.id.startsWith('docfalta') || a.id.startsWith('doc_')).map(a => '\uD83D\uDCCB BelfastCM \u2014 Documentaci\u00f3n\n' + a.msg + '\nPor favor regulariz\u00e1 esta situaci\u00f3n. Fecha: ' + hoy);
+                return alerts.filter(a => a.id.startsWith('docfalta') || a.id.startsWith('doc_')).map(a => '\uD83D\uDCCB V+V \u2014 Documentaci\u00f3n\n' + a.msg + '\nPor favor regulariz\u00e1 esta situaci\u00f3n. Fecha: ' + hoy);
             case 'licitaciones':
-                return alerts.filter(a => a.id.startsWith('lic_')).map(a => '\uD83C\uDFD7 BelfastCM \u2014 Licitaci\u00f3n\n' + a.msg + '\nFecha: ' + hoy);
+                return alerts.filter(a => a.id.startsWith('lic_')).map(a => '\uD83C\uDFD7 V+V \u2014 Licitaci\u00f3n\n' + a.msg + '\nFecha: ' + hoy);
             case 'personalizada':
-                return msgCustom.trim() ? ['\uD83D\uDCE2 BelfastCM\n' + msgCustom.trim() + '\nFecha: ' + hoy] : [];
+                return msgCustom.trim() ? ['\uD83D\uDCE2 V+V\n' + msgCustom.trim() + '\nFecha: ' + hoy] : [];
             default: return [];
         }
     }
@@ -6003,7 +6003,7 @@ function Mas({ setView, setUser, user, cfg, setCfg, apiKey, setApiKey, obras, se
                         </div>
                         <div style={{ flex: 1 }}>
                             <div style={{ fontSize: 13, fontWeight: 700, color: T.text }}>Cambiar empresa</div>
-                            <div style={{ fontSize: 11, color: T.muted }}>Ir a {empresa === 'vv' ? 'BelfastCM' : 'V+V Construcciones'}</div>
+                            <div style={{ fontSize: 11, color: T.muted }}>Ir a {empresa === 'vv' ? 'V+V' : 'V+V Construcciones'}</div>
                         </div>
                         <span style={{ fontSize: 18, color: T.muted }}>→</span>
                     </div>
@@ -6077,7 +6077,7 @@ function Mas({ setView, setUser, user, cfg, setCfg, apiKey, setApiKey, obras, se
             </div>)}
 
             {cfgSection === 'logos' && (<div>
-                {[{ key: 'logoBelfast', l: 'Logo izquierdo' }, { key: 'logoAA2000', l: 'Logo derecho' }, { key: 'logoAsistente', l: 'Logo asistente IA' }, { key: 'logoCentral', l: 'Logo login central' }].map(lg => (
+                {[{ key: 'logoV+V', l: 'Logo izquierdo' }, { key: 'logoAA2000', l: 'Logo derecho' }, { key: 'logoAsistente', l: 'Logo asistente IA' }, { key: 'logoCentral', l: 'Logo login central' }].map(lg => (
                     <div key={lg.key} style={{ marginBottom: 12 }}>
                         <Lbl>{lg.l}</Lbl>
                         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
@@ -6087,7 +6087,7 @@ function Mas({ setView, setUser, user, cfg, setCfg, apiKey, setApiKey, obras, se
                         </div>
                     </div>
                 ))}
-                <Field label="Título asistente"><TInput value={cfg.tituloAsistente || ''} onChange={e => updCfg({ tituloAsistente: e.target.value })} placeholder="Asistente BelfastCM" /></Field>
+                <Field label="Título asistente"><TInput value={cfg.tituloAsistente || ''} onChange={e => updCfg({ tituloAsistente: e.target.value })} placeholder="Asistente V+V" /></Field>
                 <Field label="Subtítulo asistente"><TInput value={cfg.subtituloAsistente || ''} onChange={e => updCfg({ subtituloAsistente: e.target.value })} placeholder="Lee todos los datos de la app" /></Field>
             </div>)}
 
@@ -6152,7 +6152,7 @@ function Mas({ setView, setUser, user, cfg, setCfg, apiKey, setApiKey, obras, se
                     <div style={{ fontSize: 11, color: T.muted, lineHeight: 1.6 }}>
                         1. Meta Business → Configuración → Usuarios del sistema<br/>
                         2. Creá un usuario del sistema (Admin)<br/>
-                        3. Asignale el app BelfastCM con rol Admin<br/>
+                        3. Asignale el app V+V con rol Admin<br/>
                         4. Generá token → seleccioná permisos: whatsapp_business_messaging<br/>
                         5. Sin fecha de vencimiento → copiá el token
                     </div>
@@ -6227,7 +6227,7 @@ function LoginScreenViejo({ onLogin, cfg, personal }) {
         <div style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "24px" }}>
             {cfg.logoCentral ? <img src={cfg.logoCentral} alt="" style={{ width: 100, height: 100, objectFit: "contain", marginBottom: 20 }} />
                 : <div style={{ width: 90, height: 90, borderRadius: 20, background: T.navy, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: 20, color: "#fff", fontSize: 30, fontWeight: 800, boxShadow: "0 4px 20px rgba(0,0,0,.15)" }}>B</div>}
-            <div style={{ fontSize: 22, fontWeight: 800, color: T.text, marginBottom: 4, letterSpacing: "-0.02em" }}>BelfastCM</div>
+            <div style={{ fontSize: 22, fontWeight: 800, color: T.text, marginBottom: 4, letterSpacing: "-0.02em" }}>V+V</div>
             <div style={{ fontSize: 13, color: T.muted, marginBottom: 30 }}>Construction Management</div>
             <div style={{ width: "100%", maxWidth: 340 }}>
                 <Field label="Usuario">
@@ -6254,7 +6254,7 @@ function LoginScreenViejo({ onLogin, cfg, personal }) {
                 {err && <div style={{ background: "#FEF2F2", border: "1px solid #FECACA", borderRadius: 10, padding: "9px 14px", fontSize: 12, color: "#EF4444", marginBottom: 14, fontWeight: 600, textAlign: "center" }}>{err}</div>}
                 <PBtn full onClick={login} style={{ padding: "13px", fontSize: 15 }}>Ingresar</PBtn>
                 <div style={{ textAlign: "center", fontSize: 10, color: T.muted, marginTop: 20, lineHeight: 1.6 }}>
-                    Demo: <b>admin</b> / <b>belfast2025</b> (administrador)<br/>
+                    Demo: <b>admin</b> / <b>1942</b> (administrador)<br/>
                     o <b>supervisor</b> / <b>obra2025</b>
                 </div>
             </div>
@@ -6270,7 +6270,7 @@ function LoginScreenViejo({ onLogin, cfg, personal }) {
 class ErrorBoundary extends React.Component {
     constructor(props) { super(props); this.state = { hasError: false, error: null, info: null }; }
     static getDerivedStateFromError(error) { return { hasError: true, error }; }
-    componentDidCatch(error, info) { console.error('[BelfastCM Error]', error, info); this.setState({ info }); }
+    componentDidCatch(error, info) { console.error('[V+V Error]', error, info); this.setState({ info }); }
     render() {
         if (this.state.hasError) {
             return (<div style={{ minHeight: "100vh", padding: "30px 20px", background: "#FEF2F2", fontFamily: "-apple-system, sans-serif", color: "#7F1D1D" }}>
@@ -6377,7 +6377,7 @@ function LoginPropio({ onLogin, cfg }) {
     }
 
     const empresaConfig = {
-        belfast: { nombre: 'Belfast CM', color: '#1D4ED8', logo: '' },
+        belfast: { nombre: 'V+V', color: '#1D4ED8', logo: '' },
         vv: { nombre: 'V+V Construcciones', color: '#16A34A', logo: null },
     };
     const ec = empresaConfig[empresa];
@@ -7287,7 +7287,7 @@ function ClienteView({ user: userProp, obras, onLogout }) {
     useEffect(() => {
         function checkNoLeidos() {
             const msgs = obraCliente?.mensajes_cliente || [];
-            const msgsBoston = msgs.filter(m => !m.esCliente); // mensajes de Belfast
+            const msgsBoston = msgs.filter(m => !m.esCliente); // mensajes de V+V
             const ultimoIdx = msgsBoston.length;
             const noLeidos = Math.max(0, ultimoIdx - lastMsgSeenRef.current);
             setMsgsNoLeidos(noLeidos);
@@ -7414,7 +7414,7 @@ function ClienteView({ user: userProp, obras, onLogout }) {
         <div style={{ minHeight:'100vh', background:'#0F172A', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:16, padding:24 }}>
             <img src="" style={{ width:80, height:80, borderRadius:'50%', objectFit:'cover' }} />
             <div style={{ color:'#fff', fontSize:16, fontWeight:700, textAlign:'center' }}>No hay proyectos asignados aún</div>
-            <div style={{ color:'#94A3B8', fontSize:13, textAlign:'center' }}>El equipo de Belfast te asignará tu proyecto pronto</div>
+            <div style={{ color:'#94A3B8', fontSize:13, textAlign:'center' }}>El equipo de V+V te asignará tu proyecto pronto</div>
             <button onClick={onLogout} style={{ marginTop:16, background:'transparent', border:'1px solid #475569', borderRadius:10, padding:'10px 20px', color:'#94A3B8', fontSize:13, cursor:'pointer' }}>Cerrar sesión</button>
         </div>
     );
@@ -7444,7 +7444,7 @@ function ClienteView({ user: userProp, obras, onLogout }) {
                     <div style={{ position:'absolute', inset:0, background:'linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.75))' }} />
                 </>) : <div style={{ position:'absolute', inset:0, background:TC.navy }} />}
                 <div style={{ position:'relative', padding:'20px 20px 16px', color:'#fff', textAlign:'center' }}>
-                    <img src="" alt="Belfast" style={{ width:70, height:70, borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(255,255,255,.4)', marginBottom:10 }} />
+                    <img src="" alt="V+V" style={{ width:70, height:70, borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(255,255,255,.4)', marginBottom:10 }} />
                     <div style={{ fontSize:10, color:'rgba(255,255,255,.65)', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:3 }}>Tu proyecto</div>
                     {obrasCliente.length > 1 ? (
                         <select value={obraIdx} onChange={e => { const idx = Number(e.target.value); setObraIdx(idx); setRenders([]); setRenderIdx(0); setFotos([]); setTab('ia'); }}
@@ -7721,14 +7721,14 @@ El saludo debe: llamarlo por nombre, mencionar algo específico (avance, fotos, 
             'Últimas: '+fotos.slice(0,5).map(function(f){ return (f.fecha||'sin fecha')+(f.de?' ('+f.de+')':''); }).join(', ');
         const rendersStr = renders.length===0 ? 'Sin renders cargados aún.' :
             renders.length+' render'+(renders.length>1?'s':'')+' disponibles. El cliente los ve en Todo → Renders.';
-        const msgsBelfastStr = (o?.mensajes_cliente||[]).filter(function(m){return !m.esCliente;}).slice(-5)
-            .map(function(m){ return '['+m.fecha+'] Belfast: '+m.texto; }).join('\n') || 'Sin mensajes recientes.';
+        const msgsV+VStr = (o?.mensajes_cliente||[]).filter(function(m){return !m.esCliente;}).slice(-5)
+            .map(function(m){ return '['+m.fecha+'] V+V: '+m.texto; }).join('\n') || 'Sin mensajes recientes.';
         const msgsClienteStr = (o?.mensajes_cliente||[]).filter(function(m){return m.esCliente;}).slice(-5)
             .map(function(m){ return '['+m.fecha+'] '+(user.nombre||'Cliente')+': '+m.texto; }).join('\n') || 'Sin mensajes recientes.';
         const checkComp = (o?.checklist||[]).filter(function(c){return c.ok;}).length;
         const checkTotal = (o?.checklist||[]).length;
 
-        return 'Sos el asistente personal de obra de '+(user.nombre||'el cliente')+', cliente de Belfast Construction Management.\n'+
+        return 'Sos el asistente personal de obra de '+(user.nombre||'el cliente')+', cliente de V+V Construction Management.\n'+
         'Tenés acceso TOTAL y REAL a su proyecto. Respondé siempre con los datos concretos.\n\n'+
         '=== PROYECTO ===\n'+
         'Nombre: '+(o?.nombre||'Sin nombre')+'\n'+
@@ -7748,7 +7748,7 @@ El saludo debe: llamarlo por nombre, mencionar algo específico (avance, fotos, 
         'Completado: '+checkComp+'/'+checkTotal+' items\n\n'+
         '=== FOTOS ('+fotos.length+' total) ===\n'+fotosStr+'\n\n'+
         '=== RENDERS ===\n'+rendersStr+'\n\n'+
-        '=== MENSAJES DE BELFAST ===\n'+msgsBelfastStr+'\n\n'+
+        '=== MENSAJES DE V+V ===\n'+msgsV+VStr+'\n\n'+
         '=== MENSAJES DEL CLIENTE ===\n'+msgsClienteStr+'\n\n'+
         '=== INSTRUCCIONES ===\n'+
         '1. NUNCA digas que no tenés acceso — toda la info está arriba.\n'+
@@ -7847,7 +7847,7 @@ El saludo debe: llamarlo por nombre, mencionar algo específico (avance, fotos, 
         try {
             const key = apiKey || localStorage.getItem('bcm_api_key') || localStorage.getItem('bcm_api_key') || '';
             if (!key) {
-                setMsgs(p => [...p, { role: 'assistant', content: 'La IA aún no está configurada. Pedile al equipo de Belfast que configure la API key en la app.' }]);
+                setMsgs(p => [...p, { role: 'assistant', content: 'La IA aún no está configurada. Pedile al equipo de V+V que configure la API key en la app.' }]);
                 setLoading(false);
                 return;
             }
@@ -8106,7 +8106,7 @@ function ClienteMensajes({ obraCliente, user }) {
     const archRef = useRef(null);
 
     useEffect(() => {
-        // Polling cada 5s para ver mensajes nuevos de Belfast
+        // Polling cada 5s para ver mensajes nuevos de V+V
         async function cargar() {
             for (const prefix of ['bop_', 'bcm_']) {
                 try {
@@ -8183,7 +8183,7 @@ function ClienteMensajes({ obraCliente, user }) {
         <input ref={archRef} type="file" multiple onChange={enviarFoto} style={{ display: 'none' }} />
 
         <div ref={scrollRef} style={{ flex: 1, overflowY: 'auto', marginBottom: 12 }}>
-            {msgs.length === 0 && <div style={{ textAlign: 'center', padding: '40px 0', color: T.muted, fontSize: 13 }}>Iniciá la conversación con el equipo de Belfast</div>}
+            {msgs.length === 0 && <div style={{ textAlign: 'center', padding: '40px 0', color: T.muted, fontSize: 13 }}>Iniciá la conversación con el equipo de V+V</div>}
             {msgs.map(m => (
                 <div key={m.id} style={{ display: 'flex', justifyContent: m.esCliente ? 'flex-end' : 'flex-start', marginBottom: 10, alignItems: 'flex-end', gap: 6 }}>
                     {m.esCliente && (
