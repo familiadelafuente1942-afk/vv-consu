@@ -193,7 +193,7 @@ function useStoredState(key, defaultValue) {
 }
 
 // ── CONSTANTES ─────────────────────────────────────────────────────────
-const AIRPORTS = [{ id: "aep", code: "AEP", name: "Aeroparque Jorge Newbery" }, { id: "eze", code: "EZE", name: "Aerop. Int'l Ministro Pistarini" }];
+const AIRPORTS = [];
 const LIC_ESTADOS = [{ id: "visitar", label: "A Visitar", color: "#F59E0B", bg: "#FFFBEB" }, { id: "presupuesto", label: "Presupuesto", color: "#3B82F6", bg: "#EFF6FF" }, { id: "curso", label: "En Curso", color: "#8B5CF6", bg: "#F5F3FF" }, { id: "presentada", label: "Presentada", color: "#F97316", bg: "#FFF7ED" }, { id: "adjudicada", label: "Adjudicada", color: "#10B981", bg: "#ECFDF5" }, { id: "descartada", label: "Descartada", color: "#EF4444", bg: "#FEF2F2" }];
 const OBRA_ESTADOS = [{ id: "pendiente", label: "Pendiente", color: "#94A3B8", bg: "#F8FAFC" }, { id: "curso", label: "En Curso", color: "#10B981", bg: "#ECFDF5" }, { id: "pausada", label: "Pausada", color: "#F59E0B", bg: "#FFFBEB" }, { id: "terminada", label: "Terminada", color: "#6366F1", bg: "#EEF2FF" }];
 const ROLES = ["Arquitecto a cargo", "Ingeniero a cargo", "Directivos", "Dirección de obra", "Sobreestante de Obra", "Jefe de Obra", "Capataz", "Técnico", "Proveedor", "Contratista", "Administrativo"];
@@ -255,11 +255,11 @@ const FONTS = [
 const RADIUS_OPTS = [{ id: "sharp", label: "Recto", r: 4 }, { id: "normal", label: "Normal", r: 14 }, { id: "suave", label: "Suave", r: 20 }, { id: "round", label: "Redondo", r: 28 }];
 const COLOR_KEYS = [{ k: "accent", label: "Principal" }, { k: "bg", label: "Fondo" }, { k: "card", label: "Tarjetas" }, { k: "text", label: "Texto" }, { k: "navy", label: "Encabezado" }, { k: "border", label: "Bordes" }];
 const DEFAULT_COLORS = { accent: "#1D4ED8", al: "#EFF6FF", bg: "#F1F5F9", card: "#ffffff", border: "#E2E8F0", text: "#0F172A", sub: "#475569", muted: "#94A3B8", navy: "#0F172A" };
-const DEFAULT_UBICACIONES = [{ id: "aep", code: "AEP", name: "Aeroparque Jorge Newbery" }, { id: "eze", code: "EZE", name: "Aerop. Int'l Ministro Pistarini" }];
+const DEFAULT_UBICACIONES = [];
 
 const DEFAULT_TEXTOS = {
     nav_ia: "IA", nav_inicio: "Inicio", nav_licitaciones: "Licitaciones", nav_obras: "Obras", nav_personal: "Personal", nav_mensajes: "Mensajes", nav_cargar: "Cargar", nav_mas: "Más",
-    dash_titulo: "Panel operativo", dash_subtitulo: "BelfastCM × AA2000",
+    dash_titulo: "Panel operativo", dash_subtitulo: "V+V Construction Management",
     dash_licitaciones: "Licitaciones", dash_obras_activas: "Obras activas", dash_alertas: "Alertas", dash_personal: "Personal",
     dash_obras_curso: "Obras en curso", dash_ver_todas: "Ver todas →", dash_acciones: "Acciones rápidas",
     dash_nueva_lic: "Nueva licitación", dash_nueva_obra: "Nueva obra", dash_presup_mat: "Presupuesto materiales", dash_subcontratos: "Subcontratos",
@@ -285,12 +285,12 @@ const DEFAULT_TEXTOS = {
     cfg_guardar: "✓ Guardar y cerrar", cfg_restaurar: "↺ Restaurar tema por defecto",
 };
 
-const DEFAULT_CONFIG = { email: EMAIL_IA, empresa: "BelfastCM", cargo: "Gerencia de Obra", telefono: "", ciudad: "Buenos Aires, Argentina", logoBelfast: "", logoAA2000: "", logoAsistente: "", logoCentral: "", tituloAsistente: "Asistente BelfastCM", subtituloAsistente: "Lee todos los datos de la app en tiempo real", themeId: "azul", colors: { ...DEFAULT_COLORS }, fontId: "jakarta", radiusId: "normal", ubicaciones: DEFAULT_UBICACIONES, labelUbicacion: "Aeropuerto", textos: { ...DEFAULT_TEXTOS } };
+const DEFAULT_CONFIG = { email: EMAIL_IA, empresa: "V+V Construcciones", cargo: "Gerencia de Obra", telefono: "", ciudad: "Buenos Aires, Argentina", logoBelfast: "", logoAA2000: "", logoAsistente: "", logoCentral: "", tituloAsistente: "Asistente BelfastCM", subtituloAsistente: "Lee todos los datos de la app en tiempo real", themeId: "azul", colors: { ...DEFAULT_COLORS }, fontId: "jakarta", radiusId: "normal", ubicaciones: DEFAULT_UBICACIONES, labelUbicacion: "Aeropuerto", textos: { ...DEFAULT_TEXTOS } };
 
 // ── HELPERS ───────────────────────────────────────────────────────────
 function t(cfg, key) { return cfg?.textos?.[key] || DEFAULT_TEXTOS[key] || key; }
 function getUbics(cfg) { return (cfg?.ubicaciones?.length ? cfg.ubicaciones : DEFAULT_UBICACIONES); }
-function getLabelUbic(cfg) { return cfg?.labelUbicacion || "Aeropuerto"; }
+function getLabelUbic(cfg) { return cfg?.labelUbicacion || "Ubicación"; }
 function uid() { return Math.random().toString(36).slice(2, 9); }
 
 function toDataUrl(f, maxW = 600) {
@@ -440,7 +440,7 @@ function parseMonto(val) { return String(val).replace(/[^\d]/g, ''); }
 
 const T = { bg: "var(--bg,#F1F5F9)", card: "var(--card,#fff)", border: "var(--border,#E2E8F0)", text: "var(--text,#0F172A)", sub: "var(--sub,#475569)", muted: "var(--muted,#94A3B8)", accent: "var(--accent,#1D4ED8)", accentLight: "var(--al,#EFF6FF)", navy: "var(--navy,#0F172A)", r: "var(--r,14px)", rsm: "var(--rsm,10px)", shadow: "0 1px 3px rgba(0,0,0,.06),0 2px 8px rgba(0,0,0,.04)" };
 
-const SUPER_ADMIN = { usuario: 'sebastian', pass: 'Valentina22', empresa: 'vv', nombre: 'Sebastián', nivel: 'superadmin' };
+const SUPER_ADMIN = { usuario: 'sebastian', pass: '1942', empresa: 'vv', nombre: 'Sebastián', nivel: 'superadmin' };
 const MAX_USUARIOS = 8;
 
 const css = `
@@ -478,13 +478,12 @@ function AppBrand({ cfg }) {
     return (
         <div style={{ background: "#fff", borderBottom: `1px solid ${T.border}`, display: "flex", alignItems: "stretch", flexShrink: 0, minHeight: 72 }}>
             <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "8px 12px" }}>
-                {lb ? <img src={lb} alt="Belfast" style={{ maxHeight: 54, maxWidth: "100%", objectFit: "contain" }} />
-                    : <div style={{ display: "flex", alignItems: "center", gap: 8 }}><BelfastLogo size={46} /><div style={{ lineHeight: 1.2 }}><div style={{ fontSize: 13, fontWeight: 900, color: "#111", letterSpacing: "0.06em" }}>BELFAST</div><div style={{ fontSize: 8, fontWeight: 600, color: "#555", letterSpacing: "0.08em", textTransform: "uppercase" }}>Construction Mgmt</div></div></div>}
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}><div style={{ width:40, height:40, borderRadius:10, background:"#16A34A", display:"flex", alignItems:"center", justifyContent:"center", color:"#fff", fontSize:18, fontWeight:900 }}>V</div><div style={{ lineHeight: 1.2 }}><div style={{ fontSize: 13, fontWeight: 900, color: "#111", letterSpacing: "0.06em" }}>V+V</div><div style={{ fontSize: 8, fontWeight: 600, color: "#555", letterSpacing: "0.08em", textTransform: "uppercase" }}>Construcciones</div></div></div>
             </div>
             <div style={{ width: 1, background: T.border, flexShrink: 0 }} />
             <div style={{ flex: 1, display: "flex", alignItems: "center", justifyContent: "center", padding: "8px 12px" }}>
                 {la ? <img src={la} alt="AA2000" style={{ maxHeight: 54, maxWidth: "100%", objectFit: "contain" }} />
-                    : <div style={{ display: "flex", alignItems: "center", gap: 8 }}><AA2000Symbol size={58} /><div style={{ lineHeight: 1.35 }}><div style={{ fontSize: 12, color: "#6b7280", fontWeight: 400 }}>Aeropuertos</div><div style={{ fontSize: 12, color: "#6b7280", fontWeight: 600 }}>Argentina</div></div></div>}
+                    : null}
             </div>
         </div>
     );
@@ -1345,10 +1344,10 @@ Generá un informe profesional AA2000 con:
 5. **Alertas de seguridad**
 6. **Conclusión**
 
-Usá un tono técnico y profesional. Respondé en español rioplatense.`});
+Usá un tono técnico y profesional. Respondé en español.`});
 
             const r = await callAI([{ role: 'user', content }],
-                `Sos un inspector de obras aeroportuarias para AA2000. Analizás fotos y generás informes técnicos precisos y profesionales en español rioplatense. Si identificás materiales o trabajos, podés buscar precios actualizados en internet para incluir estimaciones de costo.`,
+                `Sos un inspector de obras aeroportuarias para AA2000. Analizás fotos y generás informes técnicos precisos y profesionales en español. Si identificás materiales o trabajos, podés buscar precios actualizados en internet para incluir estimaciones de costo.`,
                 apiKey, true);
             setInforme(r);
             const nuevoInf = { id: uid(), titulo: `Análisis IA — ${new Date().toLocaleDateString('es-AR')}`, tipo: 'diario', fecha: new Date().toLocaleDateString('es-AR'), notas: 'Generado automáticamente por IA a partir de fotos', nombre: 'informe_ia.txt', ext: 'IA', url: 'data:text/plain;base64,' + btoa(unescape(encodeURIComponent(r))), size: '—', cargado: new Date().toLocaleDateString('es-AR') };
@@ -1972,7 +1971,7 @@ function TabMensajesCliente({ detail, upd }) {
 
     function enviar() {
         if (!texto.trim()) return;
-        const nuevo = { id: uid(), de: 'Belfast', texto: texto.trim(), fecha: new Date().toLocaleDateString('es-AR'), esCliente: false };
+        const nuevo = { id: uid(), de: 'V+V', texto: texto.trim(), fecha: new Date().toLocaleDateString('es-AR'), esCliente: false };
         guardar([...msgs, nuevo]);
         setTexto('');
         notificarMensaje('Belfast CM', 'Nuevo mensaje en tu proyecto: ' + texto.trim().slice(0, 60), 'cliente_' + detail.id).catch(() => {});
@@ -1992,7 +1991,7 @@ function TabMensajesCliente({ detail, upd }) {
                 try { localStorage.setItem('bop_msgarch_' + msgId, dataUrl); } catch {}
             }
             current = [...current, {
-                id: msgId, de: 'Belfast',
+                id: msgId, de: 'V+V',
                 texto: isImg ? '📷 ' + f.name : '📎 ' + f.name,
                 imagen: isImg ? dataUrl : null,
                 archivo: !isImg ? null : null, // no inline, usar archivoKey
@@ -2016,7 +2015,7 @@ function TabMensajesCliente({ detail, upd }) {
             {msgs.map(m => (
                 <div key={m.id} style={{ display: 'flex', justifyContent: m.esCliente ? 'flex-start' : 'flex-end', marginBottom: 10, alignItems: 'flex-end', gap: 6 }}>
                     <div style={{ maxWidth: '78%' }}>
-                        <div style={{ fontSize: 10, color: T.muted, marginBottom: 3, textAlign: m.esCliente ? 'left' : 'right' }}>{m.esCliente ? m.de : 'Belfast'}</div>
+                        <div style={{ fontSize: 10, color: T.muted, marginBottom: 3, textAlign: m.esCliente ? 'left' : 'right' }}>{m.esCliente ? m.de : 'V+V'}</div>
                         {m.imagen ? (
                             <img src={m.imagen} onClick={() => window.open(m.imagen)} style={{ width: '100%', borderRadius: 12, display: 'block', cursor: 'pointer' }} />
                         ) : (m.archivo || m.archivoKey) ? (
@@ -2652,7 +2651,7 @@ function Personal({ personal, setPersonal, obras, cfg }) {
     const fileRefs = useRef({}); const fotoRefs = useRef({}); const newFotoRef = useRef(null);
     const [nuevaTarea, setNuevaTarea] = useState({});
     const [showNew, setShowNew] = useState(false);
-    const [form, setForm] = useState({ nombre: "", rol: "Técnico", empresa: "BelfastCM", obra_id: "", telefono: "", foto: "", tareas: [] });
+    const [form, setForm] = useState({ nombre: "", rol: "Técnico", empresa: "V+V Construcciones", obra_id: "", telefono: "", foto: "", tareas: [] });
 
     // Cargar datos de presentismo para ver historial
     useEffect(() => {
@@ -2697,7 +2696,7 @@ function Personal({ personal, setPersonal, obras, cfg }) {
     }
 
     function ini(n) { return n.split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase(); }
-    function add() { if (!form.nombre.trim()) return; setPersonal(p => [...p, { ...form, id: uid(), docs: {} }]); setForm({ nombre: "", rol: "Técnico", empresa: "BelfastCM", obra_id: "", telefono: "", foto: "", tareas: [] }); setShowNew(false); }
+    function add() { if (!form.nombre.trim()) return; setPersonal(p => [...p, { ...form, id: uid(), docs: {} }]); setForm({ nombre: "", rol: "Técnico", empresa: "V+V Construcciones", obra_id: "", telefono: "", foto: "", tareas: [] }); setShowNew(false); }
     function upd(id, patch) { setPersonal(p => p.map(x => x.id === id ? { ...x, ...patch } : x)); }
     async function handleDoc(pid, did, file) { const url = await toDataUrl(file); setPersonal(p => p.map(x => x.id === pid ? { ...x, docs: { ...x.docs, [did]: { nombre: file.name, url, vence: "" } } } : x)); }
     function setVence(pid, did, val) { setPersonal(p => p.map(x => x.id === pid ? { ...x, docs: { ...x.docs, [did]: { ...x.docs[did], vence: val } } } : x)); }
@@ -2935,7 +2934,7 @@ function Personal({ personal, setPersonal, obras, cfg }) {
             <Field label={t(cfg, 'pers_nombre')}><TInput value={form.nombre} onChange={e => setForm(p => ({ ...p, nombre: e.target.value }))} placeholder="Ej: Juan García" /></Field>
             <FieldRow>
                 <Field label={t(cfg, 'pers_rol')}><Sel value={form.rol} onChange={e => setForm(p => ({ ...p, rol: e.target.value }))}>{ROLES.map(r => <option key={r}>{r}</option>)}</Sel></Field>
-                <Field label={t(cfg, 'pers_empresa')}><TInput value={form.empresa} onChange={e => setForm(p => ({ ...p, empresa: e.target.value }))} placeholder="BelfastCM" /></Field>
+                <Field label={t(cfg, 'pers_empresa')}><TInput value={form.empresa} onChange={e => setForm(p => ({ ...p, empresa: e.target.value }))} placeholder="V+V Construcciones" /></Field>
             </FieldRow>
             <Field label={t(cfg, 'pers_whatsapp')}><TInput value={form.telefono} onChange={e => setForm(p => ({ ...p, telefono: e.target.value.replace(/\D/g, '') }))} placeholder="5491155556666" /></Field>
             <Field label={t(cfg, 'pers_obra')}><Sel value={form.obra_id} onChange={e => setForm(p => ({ ...p, obra_id: e.target.value }))}><option value="">Sin asignar</option>{obras.map(o => <option key={o.id} value={o.id}>{o.nombre}</option>)}</Sel></Field>
@@ -2994,7 +2993,7 @@ Incluí:
 4. **Alertas de seguridad**
 5. **Recomendaciones**
 
-Formato profesional AA2000, español rioplatense.` });
+Formato profesional AA2000, español.` });
 
             if (!apiKey) { setReport('⚠ Configurá tu API Key en Más → Configuración.'); setLoading(false); return; }
             const headers = { "Content-Type": "application/json", "anthropic-dangerous-direct-browser-access": "true", "anthropic-version": "2023-06-01", "x-api-key": apiKey };
@@ -3565,11 +3564,11 @@ function CotizacionView({ setView, apiKey, cfg }) {
         setLoading(true); setResultado(null);
         try {
             const hoy = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
-            const promptBase = `Sos un experto en costos de construcción en Argentina. Hoy es ${hoy}.
+            const promptBase = `Sos un experto en costos de construcción. Hoy es ${hoy}.
 
 Tipología de trabajo: ${TIPOLOGIAS.find(t => t.id === tipologia)?.label || tipologia}
 ${superficie ? `Superficie aproximada: ${superficie} m²` : ''}
-${zona ? `Zona/Localidad: ${zona}` : 'Zona: Buenos Aires / AMBA'}
+${zona ? `Zona/Localidad: ${zona}` : 'Zona: no especificada'}
 
 ${foto ? 'Analizá la imagen adjunta para identificar el tipo y estado del espacio.' : ''}
 
@@ -3581,7 +3580,7 @@ Describí qué tipo de trabajo se requiere basándote en ${foto ? 'la imagen' : 
 ## 2. PRECIOS DE MATERIALES (Argentina, ${hoy})
 Lista los materiales principales con precio unitario actualizado. Tomá como referencia:
 - Revista Cifras (valores publicados este mes)
-- MercadoLibre Argentina (precios de vendedores destacados)
+- MercadoLibre (precios de vendedores destacados)
 - Catálogos de Sodimac, Easy, Ferreterías del país
 Formato: | Material | Unidad | Precio unitario | Cantidad est. | Subtotal |
 
@@ -3618,7 +3617,7 @@ Todos los precios en PESOS ARGENTINOS ($). Indicá la fuente de referencia de ca
             // useSearch=true: busca en internet precios reales de Argentina
             const texto = await callAI(
                 msgs,
-                `Sos un experto en costos de construcción en Argentina. Siempre buscá en internet los precios actualizados antes de responder. Fuentes: MercadoLibre Argentina, Sodimac, Easy, Ferreterías, Revista Cifras de Arquitectura. Respondé en español rioplatense con precios reales en pesos argentinos.`,
+                `Sos un experto en costos de construcción. Siempre buscá en internet los precios actualizados antes de responder. Fuentes: MercadoLibre, Sodimac, Easy, Ferreterías locales. Respondé en español con precios reales en la moneda local.`,
                 apiKey, true
             );
 
@@ -3643,7 +3642,7 @@ Todos los precios en PESOS ARGENTINOS ($). Indicá la fuente de referencia de ca
     function descargarPDF(item) {
         const contenido = `<!DOCTYPE html>
 <html lang="es">
-<head><meta charset="UTF-8"><title>Cotización BelfastCM</title>
+<head><meta charset="UTF-8"><title>Cotización V+V</title>
 <style>
   body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 30px;color:#1a1a1a;font-size:13px;line-height:1.6}
   h1{color:#1D4ED8;font-size:22px;border-bottom:3px solid #1D4ED8;padding-bottom:10px;margin-bottom:6px}
@@ -3660,7 +3659,7 @@ Todos los precios en PESOS ARGENTINOS ($). Indicá la fuente de referencia de ca
 <body>
 <h1>Cotización de Obra</h1>
 <div class="meta">
-  <b>BelfastCM × AA2000</b> &nbsp;|&nbsp; Fecha: ${item.fecha} ${item.hora || ''} &nbsp;|&nbsp;
+  <b>V+V Construcciones</b> &nbsp;|&nbsp; Fecha: ${item.fecha} ${item.hora || ''} &nbsp;|&nbsp;
   Tipología: ${item.tipologia || '—'} &nbsp;|&nbsp; Zona: ${item.zona || 'AMBA'} &nbsp;|&nbsp; Superficie: ${item.superficie || '—'} m²
 </div>
 ${item.foto ? `<img src="${item.foto}" style="max-width:100%;max-height:280px;object-fit:contain;border-radius:8px;margin-bottom:20px;border:1px solid #e5e7eb">` : ''}
@@ -3676,7 +3675,7 @@ ${item.foto ? `<img src="${item.foto}" style="max-width:100%;max-height:280px;ob
     .replace(/(<tr>.*?<\/tr>)/gs, '<table>$1</table>')
     .replace(/\n/g, '<br>')
 }</div>
-<div class="footer">Generado por BelfastCM × AA2000 — Precios de referencia, consultar con proveedores para cotización final.</div>
+<div class="footer">Generado por V+V Construcciones — Precios de referencia, consultar con proveedores para cotización final.</div>
 </body></html>`;
 
         const blob = new Blob([contenido], { type: 'text/html;charset=utf-8' });
@@ -3689,7 +3688,7 @@ ${item.foto ? `<img src="${item.foto}" style="max-width:100%;max-height:280px;ob
     }
 
     return (<div style={{ flex: 1, overflowY: "auto", paddingBottom: 80 }}>
-        <AppHeader title="Cotización IA" back onBack={() => setView("mas")} sub="Precios Argentina en tiempo real" />
+        <AppHeader title="Cotización IA" back onBack={() => setView("mas")} sub="Precios en tiempo real" />
         <div style={{ padding: "14px 18px" }}>
             <Card style={{ padding: "16px", marginBottom: 12 }}>
                 <Lbl>Tipo de trabajo</Lbl>
@@ -3718,7 +3717,7 @@ ${item.foto ? `<img src="${item.foto}" style="max-width:100%;max-height:280px;ob
                     </div>
                 )}
                 <button onClick={cotizar} disabled={loading} style={{ width: "100%", background: loading ? "#94A3B8" : T.accent, border: "none", borderRadius: T.rsm, padding: "14px", fontSize: 14, fontWeight: 800, color: "#fff", cursor: loading ? "not-allowed" : "pointer", display: "flex", alignItems: "center", justifyContent: "center", gap: 8 }}>
-                    {loading ? <><div style={{ width: 18, height: 18, border: "2.5px solid rgba(255,255,255,.3)", borderTopColor: "#fff", borderRadius: "50%", animation: "spin .8s linear infinite" }} />Consultando precios en Argentina…</> : 'Generar cotización con IA'}
+                    {loading ? <><div style={{ width: 18, height: 18, border: "2.5px solid rgba(255,255,255,.3)", borderTopColor: "#fff", borderRadius: "50%", animation: "spin .8s linear infinite" }} />Consultando precios…</> : 'Generar cotización con IA'}
                 </button>
             </Card>
 
@@ -3783,7 +3782,7 @@ function MaterialesZonaView({ setView, apiKey }) {
         const hoy = new Date().toLocaleDateString('es-AR', { day: '2-digit', month: '2-digit', year: 'numeric' });
         const prompt = `Sos un experto en el mercado de materiales de construcción en Argentina. Hoy es ${hoy}.
 
-Zona/Localidad buscada: ${zona || 'Buenos Aires / AMBA'}
+Zona/Localidad buscada: ${zona || 'No especificada'}
 ${material ? `Material específico: ${material}` : `Categoría: ${CATEGORIAS.find(c => c.id === categoria)?.label || 'General'}`}
 
 Generá un informe actualizado con:
@@ -3791,14 +3790,14 @@ Generá un informe actualizado con:
 ## PRECIOS DE MATERIALES — ${zona || 'AMBA'} — ${hoy}
 
 Para cada material relevante en la categoría indicada:
-- Precio actual en pesos argentinos
+- Precio actual en la moneda local
 - Fuente de referencia (MercadoLibre, Sodimac, Easy, Ferreterías locales, Revista Cifras, etc.)
 - Variación estimada respecto al mes anterior
 - Formato: | Material | Marca/Calidad | Precio | Unidad | Fuente |
 
 ## PROVEEDORES POR ZONA
 
-Lista de proveedores/ferreterías recomendados en ${zona || 'Buenos Aires y alrededores'}:
+Lista de proveedores/ferreterías recomendados en ${zona || 'la zona indicada'}:
 - Nombre del proveedor
 - Especialidad
 - Contacto o página web si disponible
@@ -3819,7 +3818,7 @@ Ranking de los 10 materiales más consultados en Argentina con sus precios al ${
 Todos los precios en PESOS ARGENTINOS ($). Indicá siempre la fuente.`;
 
         const r = await callAI([{ role: 'user', content: prompt }],
-            `Sos un asistente experto en costos de construcción en Argentina. Buscá en internet los precios actualizados de MercadoLibre Argentina, Sodimac, Easy, Ferreterías locales y Revista Cifras. Respondés siempre en español rioplatense con precios reales y actualizados al día de hoy. Siempre buscá en internet antes de responder.`,
+            `Sos un asistente experto en costos de construcción en Argentina. Buscá en internet los precios actualizados de MercadoLibre, Sodimac, Easy, Ferreterías locales y Revista Cifras. Respondés siempre en español con precios reales y actualizados al día de hoy. Siempre buscá en internet antes de responder.`,
             apiKey, true);
         setResultado({ texto: r, zona: zona || 'AMBA', material, categoria, fecha: new Date().toLocaleDateString('es-AR') });
         setLoading(false);
@@ -4090,7 +4089,7 @@ function ContactosView({ setView }) {
         </div>
         {showNew && (<Sheet title="Nuevo contacto" onClose={() => setShowNew(false)}>
             <Field label="Nombre"><TInput value={form.nombre} onChange={e => setForm(p => ({ ...p, nombre: e.target.value }))} placeholder="Juan Pérez" /></Field>
-            <Field label="Empresa"><TInput value={form.empresa} onChange={e => setForm(p => ({ ...p, empresa: e.target.value }))} placeholder="BelfastCM" /></Field>
+            <Field label="Empresa"><TInput value={form.empresa} onChange={e => setForm(p => ({ ...p, empresa: e.target.value }))} placeholder="V+V Construcciones" /></Field>
             <FieldRow>
                 <Field label="Teléfono"><TInput value={form.telefono} onChange={e => setForm(p => ({ ...p, telefono: e.target.value }))} placeholder="549115555" /></Field>
                 <Field label="Email"><TInput value={form.email} onChange={e => setForm(p => ({ ...p, email: e.target.value }))} placeholder="juan@ejemplo.com" /></Field>
@@ -4313,7 +4312,7 @@ Estructura:
 
 ${notas ? 'Notas del usuario: ' + notas : ''}
 
-Tono profesional AA2000, español rioplatense.`
+Tono profesional AA2000, español.`
             : `Generá un INFORME SEMANAL para "${obra.nombre}" (AA2000 ${AIRPORTS.find(a => a.id === obra.ap)?.code || obra.ap}). Avance: ${obra.avance}%. Semana del ${new Date().toLocaleDateString('es-AR')}.
 
 Estructura:
@@ -4326,9 +4325,9 @@ Estructura:
 
 ${notas ? 'Notas del usuario: ' + notas : ''}
 
-Tono profesional AA2000, español rioplatense.`;
+Tono profesional AA2000, español.`;
         const r = await callAI([{ role: 'user', content: template }],
-            'Sos ingeniero de obra para AA2000. Generás informes técnicos claros y profesionales en español rioplatense. Si el informe requiere datos de precios o mercado, buscalos en internet.', apiKey, true);
+            'Sos ingeniero de obra para AA2000. Generás informes técnicos claros y profesionales en español. Si el informe requiere datos de precios o mercado, buscalos en internet.', apiKey, true);
 
         // Detectar errores (no guardar como informe si falló)
         if (!r || r.startsWith('⚠') || r.toLowerCase().includes('error') && r.length < 200) {
@@ -4844,7 +4843,7 @@ function Chat({ lics, setLics, obras, setObras, personal, setPersonal, planes, s
                         const content = [];
                         fotos.slice(-8).forEach(f => { try { if (f.url?.startsWith('data:')) content.push({ type: 'image', source: { type: 'base64', media_type: getMediaType(f.url), data: getBase64(f.url) } }); } catch {} });
                         content.push({ type: 'text', text: `Generá un resumen fotográfico profesional de avance de obra para "${obra.nombre}". Describí el estado actual, los trabajos visibles, el avance estimado y las observaciones técnicas. Formato: título, fecha, estado general, descripción por foto, conclusiones.` });
-                        const rFotos = await callAI([{ role: 'user', content }], 'Sos inspector de obras AA2000. Generás informes técnicos en español rioplatense.', apiKey, false);
+                        const rFotos = await callAI([{ role: 'user', content }], 'Sos inspector de obras AA2000. Generás informes técnicos en español.', apiKey, false);
                         const nuevoInforme = { id: uid(), tipo: 'semanal', titulo: 'Resumen fotográfico ' + new Date().toLocaleDateString('es-AR'), texto: rFotos, fecha: new Date().toLocaleDateString('es-AR'), generadoPorIA: true };
                         setObrasRef.current(p => {
                             const nuevo = p.map(o => o.id === accion.obraId ? { ...o, informes: [nuevoInforme, ...(o.informes||[])] } : o);
@@ -4954,7 +4953,7 @@ ${gpsData ? '4. **Ubicación** — usá las coordenadas para contextualizar geog
 Luego determiná dónde guardar y ejecutá la acción correspondiente.` }
                     ]
                 }];
-                const sys = `Sos el asistente IA de BelfastCM, especializado en construcción y desarrollo inmobiliario.\nCuando guardás foto en obra: [[ACTION:{"tipo":"guardar_foto_obra","obraId":"ID_EXACTO","descripcion":"...","gps":${gpsData ? JSON.stringify(gpsData) : 'null'}}]]\nCuando guardás foto en licitación: [[ACTION:{"tipo":"guardar_foto_lic","licId":"ID_EXACTO","descripcion":"...","gps":${gpsData ? JSON.stringify(gpsData) : 'null'}}]]\nCuando es DNI/documento de personal: [[ACTION:{"tipo":"agregar_personal","datos":{"nombre":"...","rol":"Operario","telefono":"","dni":"..."}}]]\nRespondé en español rioplatense. Sé técnico y detallado en el análisis visual.`;
+                const sys = `Sos el asistente IA de BelfastCM, especializado en construcción y desarrollo inmobiliario.\nCuando guardás foto en obra: [[ACTION:{"tipo":"guardar_foto_obra","obraId":"ID_EXACTO","descripcion":"...","gps":${gpsData ? JSON.stringify(gpsData) : 'null'}}]]\nCuando guardás foto en licitación: [[ACTION:{"tipo":"guardar_foto_lic","licId":"ID_EXACTO","descripcion":"...","gps":${gpsData ? JSON.stringify(gpsData) : 'null'}}]]\nCuando es DNI/documento de personal: [[ACTION:{"tipo":"agregar_personal","datos":{"nombre":"...","rol":"Operario","telefono":"","dni":"..."}}]]\nRespondé en español. Sé técnico y detallado en el análisis visual.`;
                 const r = await callAI(history, sys, apiKey, false);
                 // Procesar acción
                 const accionMatch = r.match(/\[\[ACTION:([\s\S]*?)\]\]/);
@@ -5185,7 +5184,7 @@ Generá una minuta con: fecha, obra, participantes (campo vacío), temas tratado
 Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","titulo":"Minuta reunión ${new Date().toLocaleDateString('es-AR')}"}]]`;
 
             const history = [{ role: 'user', content: promptMinuta }];
-            const sys = 'Sos asistente de BelfastCM. Generá minutas de reunión profesionales y concisas en español rioplatense. Siempre incluí el ACTION al final.';
+            const sys = 'Sos asistente de BelfastCM. Generá minutas de reunión profesionales y concisas en español. Siempre incluí el ACTION al final.';
             const r = await callAI(history, sys, apiKey, false);
 
             // Procesar acción de subir minuta
@@ -5288,7 +5287,7 @@ Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","tit
         const sys = 'Sos el asistente IA de BelfastCM. Sos parte de la app — tenés acceso directo a todos los datos y podés modificarlos.\n\n' +
             '=== DATOS ACTUALES ===\n' +
             buildContext(txt) + extraInfo + '\n\n' +
-            'Respondé en español rioplatense, corto y directo.\n' +
+            'Respondé en español, corto y directo.\n' +
             'Cuando el usuario pida hacer algo: HACELO con [[ACTION:...]], no expliques ni preguntes.\n' +
             'NUNCA expliques código ni sugieras refrescar la página.\n\n' +
             'ACCIONES:\n' +
@@ -5457,7 +5456,7 @@ Al final incluí: [[ACTION:{"tipo":"subir_minuta","obraId":"${obraReunion}","tit
                                     const fecha = new Date().toLocaleDateString('es-AR');
                                     const hora = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' });
                                     const titulo = m.text.slice(0, 60).replace(/[#*\n]/g, '').trim() + '...';
-                                    const html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>' + titulo + '</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 30px;color:#1a1a1a;font-size:14px;line-height:1.7}h1{color:#1D4ED8;font-size:18px}h2{color:#1D4ED8;font-size:15px;margin-top:24px}.meta{color:#666;font-size:11px;margin-bottom:24px}.footer{margin-top:40px;font-size:11px;color:#9ca3af;text-align:center}</style></head><body><h1>BelfastCM — Asistente IA</h1><div class="meta">Fecha: ' + fecha + ' ' + hora + '</div><div>' + m.text.replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>') + '</div><div class="footer">Generado por BelfastCM × AA2000</div></body></html>';
+                                    const html = '<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>' + titulo + '</title><style>body{font-family:Arial,sans-serif;max-width:800px;margin:40px auto;padding:0 30px;color:#1a1a1a;font-size:14px;line-height:1.7}h1{color:#1D4ED8;font-size:18px}h2{color:#1D4ED8;font-size:15px;margin-top:24px}.meta{color:#666;font-size:11px;margin-bottom:24px}.footer{margin-top:40px;font-size:11px;color:#9ca3af;text-align:center}</style></head><body><h1>BelfastCM — Asistente IA</h1><div class="meta">Fecha: ' + fecha + ' ' + hora + '</div><div>' + m.text.replace(/^## (.+)$/gm,'<h2>$1</h2>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>') + '</div><div class="footer">Generado por V+V Construcciones</div></body></html>';
                                     const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
                                     const url = URL.createObjectURL(blob);
                                     const nombre = 'IA_' + titulo.slice(0,30).replace(/\s/g,'_') + '_' + fecha.replace(/\//g,'-') + '.html';
@@ -6030,7 +6029,7 @@ function Mas({ setView, setUser, user, cfg, setCfg, apiKey, setApiKey, obras, se
             </div>
 
             {cfgSection === 'cuenta' && (<div>
-                <Field label="Empresa"><TInput value={cfg.empresa || ''} onChange={e => updCfg({ empresa: e.target.value })} placeholder="BelfastCM" /></Field>
+                <Field label="Empresa"><TInput value={cfg.empresa || ''} onChange={e => updCfg({ empresa: e.target.value })} placeholder="V+V Construcciones" /></Field>
                 <Field label="Cargo"><TInput value={cfg.cargo || ''} onChange={e => updCfg({ cargo: e.target.value })} placeholder="Gerencia de Obra" /></Field>
                 <FieldRow>
                     <Field label="Email IA"><TInput value={cfg.email || ''} onChange={e => updCfg({ email: e.target.value })} placeholder="ia@empresa.com" /></Field>
@@ -6378,8 +6377,8 @@ function LoginPropio({ onLogin, cfg }) {
     }
 
     const empresaConfig = {
-        belfast: { nombre: 'Belfast CM', color: '#1D4ED8', logo: '/icons/belfast-logo.jpeg' },
-        vv: { nombre: 'V+V Construcciones', color: '#16A34A', logo: '/icons/vv-logo.jpeg' },
+        belfast: { nombre: 'Belfast CM', color: '#1D4ED8', logo: '' },
+        vv: { nombre: 'V+V Construcciones', color: '#16A34A', logo: null },
     };
     const ec = empresaConfig[empresa];
 
@@ -6387,10 +6386,7 @@ function LoginPropio({ onLogin, cfg }) {
         <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#0F172A', padding: 24 }}>
 
 
-            {ec.logo
-                ? <img src={ec.logo} style={{ width: 72, height: 72, borderRadius: '50%', objectFit: 'cover', marginBottom: 16 }} />
-                : <div style={{ width: 72, height: 72, borderRadius: '50%', background: ec.color, display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16, fontSize: 28, fontWeight: 800, color: '#fff' }}>V</div>
-            }
+            <div style={{ width: 72, height: 72, borderRadius: '50%', background: '#16A34A', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 16, fontSize: 28, fontWeight: 800, color: '#fff' }}>V</div>
             <div style={{ fontSize: 20, fontWeight: 800, color: '#fff', marginBottom: 4 }}>V+V Construcciones</div>
             <div style={{ fontSize: 12, color: '#94A3B8', marginBottom: 28 }}>Construction Management</div>
 
@@ -7416,7 +7412,7 @@ function ClienteView({ user: userProp, obras, onLogout }) {
 
     if (!obraCliente) return (
         <div style={{ minHeight:'100vh', background:'#0F172A', display:'flex', alignItems:'center', justifyContent:'center', flexDirection:'column', gap:16, padding:24 }}>
-            <img src="/icons/belfast-logo.jpeg" style={{ width:80, height:80, borderRadius:'50%', objectFit:'cover' }} />
+            <img src="" style={{ width:80, height:80, borderRadius:'50%', objectFit:'cover' }} />
             <div style={{ color:'#fff', fontSize:16, fontWeight:700, textAlign:'center' }}>No hay proyectos asignados aún</div>
             <div style={{ color:'#94A3B8', fontSize:13, textAlign:'center' }}>El equipo de Belfast te asignará tu proyecto pronto</div>
             <button onClick={onLogout} style={{ marginTop:16, background:'transparent', border:'1px solid #475569', borderRadius:10, padding:'10px 20px', color:'#94A3B8', fontSize:13, cursor:'pointer' }}>Cerrar sesión</button>
@@ -7448,7 +7444,7 @@ function ClienteView({ user: userProp, obras, onLogout }) {
                     <div style={{ position:'absolute', inset:0, background:'linear-gradient(to bottom,rgba(0,0,0,.2),rgba(0,0,0,.75))' }} />
                 </>) : <div style={{ position:'absolute', inset:0, background:TC.navy }} />}
                 <div style={{ position:'relative', padding:'20px 20px 16px', color:'#fff', textAlign:'center' }}>
-                    <img src="/icons/belfast-logo.jpeg" alt="Belfast" style={{ width:70, height:70, borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(255,255,255,.4)', marginBottom:10 }} />
+                    <img src="" alt="Belfast" style={{ width:70, height:70, borderRadius:'50%', objectFit:'cover', border:'2px solid rgba(255,255,255,.4)', marginBottom:10 }} />
                     <div style={{ fontSize:10, color:'rgba(255,255,255,.65)', textTransform:'uppercase', letterSpacing:'.06em', marginBottom:3 }}>Tu proyecto</div>
                     {obrasCliente.length > 1 ? (
                         <select value={obraIdx} onChange={e => { const idx = Number(e.target.value); setObraIdx(idx); setRenders([]); setRenderIdx(0); setFotos([]); setTab('ia'); }}
@@ -7956,7 +7952,7 @@ El saludo debe: llamarlo por nombre, mencionar algo específico (avance, fotos, 
                 <div key={i} style={{ display: 'flex', justifyContent: m.role === 'user' ? 'flex-end' : 'flex-start', marginBottom: 12 }}>
                     {m.role === 'assistant' && (
                         <div style={{ width: 28, height: 28, borderRadius: '50%', background: T.navy, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginRight: 8, marginTop: 4 }}>
-                            <img src="/icons/belfast-logo.jpeg" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover' }} />
+                            <img src="" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover' }} />
                         </div>
                     )}
                     <div style={{ maxWidth: '80%', background: m.role === 'user' ? T.accent : T.card, color: m.role === 'user' ? '#fff' : T.text, borderRadius: m.role === 'user' ? '18px 18px 4px 18px' : '18px 18px 18px 4px', padding: '10px 14px', fontSize: 13, lineHeight: 1.6, border: m.role === 'user' ? 'none' : `1px solid ${T.border}`, whiteSpace: 'pre-wrap' }}>
@@ -7967,7 +7963,7 @@ El saludo debe: llamarlo por nombre, mencionar algo específico (avance, fotos, 
             ))}
             {loading && (
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-                    <img src="/icons/belfast-logo.jpeg" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover' }} />
+                    <img src="" style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover' }} />
                     <div style={{ background: T.card, border: `1px solid ${T.border}`, borderRadius: '18px 18px 18px 4px', padding: '12px 16px' }}>
                         <div style={{ display: 'flex', gap: 4 }}>
                             {[0,1,2].map(i => <div key={i} style={{ width: 6, height: 6, borderRadius: '50%', background: T.muted, animation: `pulse 1.2s ease-in-out ${i*0.2}s infinite` }} />)}
@@ -8074,7 +8070,7 @@ function ClienteFotos({ obraCliente, fotos, setFotos, user }) {
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 8 }}>
             {fotos.map(f => {
-                const esMia = !f.de || f.de !== 'Belfast';
+                const esMia = !f.de || f.de !== 'V+V';
                 return (
                     <div key={f.id} style={{ borderRadius: 12, overflow: 'hidden', aspectRatio: '1', background: T.border, position: 'relative' }}>
                         <img src={f.url} alt={f.nombre} style={{ width: '100%', height: '100%', objectFit: 'cover' }} onError={e => e.target.style.display='none'} />
@@ -8091,7 +8087,7 @@ function ClienteFotos({ obraCliente, fotos, setFotos, user }) {
                             }} style={{ position: 'absolute', top: 5, right: 5, width: 24, height: 24, borderRadius: '50%', background: 'rgba(0,0,0,0.6)', border: 'none', color: '#fff', fontSize: 12, cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
                         )}
                         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, background: 'rgba(0,0,0,0.45)', padding: '3px 6px', fontSize: 9, color: '#fff' }}>
-                            {esMia ? '📷 Yo' : f.de || 'Belfast'}
+                            {esMia ? '📷 Yo' : f.de || 'V+V'}
                         </div>
                     </div>
                 );
@@ -8575,7 +8571,7 @@ function GestionUsuarios({ obras = [] }) {
                 <div style={{ marginTop: 8 }}>
                     <Lbl>Empresa / acceso</Lbl>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 5 }}>
-                        {[['belfast', 'Belfast']].map(([val, lbl]) => (
+                        {[['belfast', 'V+V']].map(([val, lbl]) => (
                             <button key={val} onClick={() => cambiarEmpresa(u.id, val)}
                                 style={{ padding: '7px 4px', borderRadius: 8, border: `1.5px solid ${u.empresa === val ? T.accent : T.border}`, background: u.empresa === val ? T.accentLight : T.card, color: u.empresa === val ? T.accent : T.sub, fontSize: 11, fontWeight: 700, cursor: 'pointer' }}>
                                 {lbl}
